@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1280, initial-scale=1">
+  <title>The Salt Keeper's Cell</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="stage" aria-label="The Salt Keeper's Cell, an escape room in a drowned salt cellar">
+    <canvas id="scene" width="1280" height="720" aria-label="A salt-crusted cellar with an iron cabinet on the left, a workbench and framed ledger in the middle, and a barred oak door on the right."></canvas>
+
+    <div id="overlay">
+      <div id="ledger-backdrop" class="ledger-backdrop" hidden></div>
+
+      <section id="keypad-panel" class="keypad-panel lock-panel" aria-label="Iron cabinet four-digit keypad">
+        <span class="panel-rivets" aria-hidden="true"></span>
+        <header class="lock-header">
+          <p class="lock-kicker">IRON CABINET</p>
+          <h2 class="lock-title">Tide Latch</h2>
+        </header>
+        <output id="keypad-display" class="keypad-display" aria-live="polite">&middot; &middot; &middot; &middot;</output>
+        <div id="keypad-grid" class="keypad-grid" role="group" aria-label="Keypad buttons">
+          <button type="button" class="keypad-key" data-key="1">1</button>
+          <button type="button" class="keypad-key" data-key="2">2</button>
+          <button type="button" class="keypad-key" data-key="3">3</button>
+          <button type="button" class="keypad-key" data-key="4">4</button>
+          <button type="button" class="keypad-key" data-key="5">5</button>
+          <button type="button" class="keypad-key" data-key="6">6</button>
+          <button type="button" class="keypad-key" data-key="7">7</button>
+          <button type="button" class="keypad-key" data-key="8">8</button>
+          <button type="button" class="keypad-key" data-key="9">9</button>
+          <button type="button" class="keypad-key keypad-clear" data-key="clear" aria-label="Clear keypad entry">C</button>
+          <button type="button" class="keypad-key" data-key="0">0</button>
+          <button type="button" class="keypad-key keypad-enter" data-key="enter" aria-label="Submit keypad entry">ENTER</button>
+        </div>
+        <p id="keypad-status" class="lock-status">ENTER FOUR HEIGHTS</p>
+      </section>
+
+      <section id="dial-panel" class="dial-panel lock-panel" aria-label="Barred door three-dial lock">
+        <span class="panel-rivets" aria-hidden="true"></span>
+        <header class="lock-header compact">
+          <p class="lock-kicker">BARRED OAK DOOR</p>
+          <h2 class="lock-title">Three Tides</h2>
+        </header>
+        <div id="dial-row" class="dial-row" role="group" aria-label="Three rotary dials">
+          <button type="button" class="dial-wheel" data-dial="0" aria-label="First brass dial. Drag or use arrow keys to turn.">
+            <span class="dial-rotor" aria-hidden="true"></span>
+            <span class="dial-ticks" aria-hidden="true"></span>
+            <span class="dial-face"><span class="dial-digit">3</span></span>
+            <span class="dial-notch" aria-hidden="true"></span>
+            <span class="dial-index" aria-hidden="true">I</span>
+          </button>
+          <button type="button" class="dial-wheel" data-dial="1" aria-label="Second brass dial. Drag or use arrow keys to turn.">
+            <span class="dial-rotor" aria-hidden="true"></span>
+            <span class="dial-ticks" aria-hidden="true"></span>
+            <span class="dial-face"><span class="dial-digit">0</span></span>
+            <span class="dial-notch" aria-hidden="true"></span>
+            <span class="dial-index" aria-hidden="true">II</span>
+          </button>
+          <button type="button" class="dial-wheel" data-dial="2" aria-label="Third brass dial. Drag or use arrow keys to turn.">
+            <span class="dial-rotor" aria-hidden="true"></span>
+            <span class="dial-ticks" aria-hidden="true"></span>
+            <span class="dial-face"><span class="dial-digit">8</span></span>
+            <span class="dial-notch" aria-hidden="true"></span>
+            <span class="dial-index" aria-hidden="true">III</span>
+          </button>
+        </div>
+        <p id="dial-status" class="lock-status">THE BOLT HOLDS FAST</p>
+      </section>
+
+      <aside id="room-card" class="room-card" aria-label="House rules plaque hanging by the door">
+        <p class="room-card-kicker">HOUSE RULES &middot; CELLAR</p>
+        <h2 class="room-card-title">The Salt Keeper's Cell</h2>
+        <p class="room-card-rule">
+          <strong>Three locks</strong> hold this room.<br>
+          <strong>One clue</strong> waits in plain sight.<br>
+          <strong>What you find</strong> stays<br>
+          in your hands.
+        </p>
+        <span class="room-card-foot">HIGH WATER + TWO HOURS</span>
+      </aside>
+
+      <article id="ledger-card" class="ledger-card" hidden aria-label="Ledger card held in hand">
+        <button id="ledger-close" class="card-close" type="button" aria-label="Put the ledger card away">&times;</button>
+        <div class="ledger-paper">
+          <header class="ledger-head">
+            <p class="ledger-kicker">LEDGER CARD &middot; IN HAND</p>
+            <h2 class="ledger-title">The Last Manifest</h2>
+            <p class="ledger-subtitle">of the drowned salt house</p>
+          </header>
+          <div id="manifest-body" class="manifest-body"></div>
+          <footer class="ledger-foot">What the room gives, keep in hand.</footer>
+        </div>
+      </article>
+
+      <div id="hint-ribbon" class="hint-ribbon" hidden>
+        <span class="hint-label">THE ROOM WAITS</span>
+        <span id="hint-text" class="hint-text"></span>
+      </div>
+
+      <div id="win-banner" class="win-banner" hidden>
+        <p class="win-kicker">ESCAPED &middot; THE TIDE HAS TURNED</p>
+        <h2 class="win-title">The Salt Keeper's Cell</h2>
+        <p class="win-line">The lock yields. You step out two hours after high water, salt on your hands and the tide at your heel.</p>
+      </div>
+
+      <footer id="inventory-bar" class="inventory-bar" aria-label="What you carry">
+        <div class="inventory-heading">
+          <span class="inventory-title">IN HAND</span>
+          <small id="inventory-count" class="inventory-count">0 ITEMS</small>
+        </div>
+        <div id="inventory-items" class="inventory-items"></div>
+        <div class="status-wrap">
+          <span class="status-label">THE CELL</span>
+          <p id="status-line" class="status-line" role="status" aria-live="polite">The lamp breathes. Salt glints on the cellar wall.</p>
+        </div>
+      </footer>
+
+      <div id="hover-tooltip" class="hover-tooltip" hidden>
+        <strong id="hover-title"></strong>
+        <span id="hover-prompt"></span>
+      </div>
+      <div id="flash-layer" class="flash-layer" aria-hidden="true"></div>
+    </div>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
